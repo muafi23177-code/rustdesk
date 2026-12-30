@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/material.dart' as material;
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/common/widgets/animated_rotation_widget.dart';
 import 'package:flutter_hbb/common/widgets/custom_password.dart';
@@ -192,7 +193,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final link = '${bind.mainUriPrefixSync()}connect/${id.replaceAll(' ', '')}';
     showDialog(
       context: context,
-      builder: (_) => Dialog(
+      builder: (_) => material.Dialog(
         child: Container(
           color: Colors.white,
           padding: const EdgeInsets.all(16),
