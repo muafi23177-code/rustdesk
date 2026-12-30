@@ -149,6 +149,10 @@ class _ScanPageState extends State<ScanPage> {
   void showServerSettingFromQr(String data) async {
     closeConnection();
     await controller?.pauseCamera();
+    if (data.startsWith(bind.mainUriPrefixSync())) {
+      handleUriLink(uriString: data);
+      return;
+    }
     if (!data.startsWith('config=')) {
       showToast('Invalid QR code');
       return;

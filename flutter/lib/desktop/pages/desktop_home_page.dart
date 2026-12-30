@@ -21,6 +21,7 @@ import 'package:flutter_hbb/utils/multi_window_manager.dart';
 import 'package:flutter_hbb/utils/platform_channel.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:window_size/window_size.dart' as window_size;
@@ -186,6 +187,22 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     );
   }
 
+  // QR holds only the device ID; the password is still typed on the phone.
+  void _showPairingQr(BuildContext context, String id) {
+    final link = '${bind.mainUriPrefixSync()}connect/${id.replaceAll(' ', '')}';
+    showDialog(
+      context: context,
+      builder: (_) => Dialog(
+        child: Container(
+          color: Colors.white,
+          padding: const EdgeInsets.all(16),
+          child: SizedBox.square(
+              dimension: 220, child: QrImageView(data: link)),
+        ),
+      ),
+    );
+  }
+
   buildIDBoard(BuildContext context) {
     final model = gFFI.serverModel;
     return Container(
@@ -244,6 +261,11 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                         ),
                       ).workaroundFreezeLinuxMint(),
                     ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.qr_code),
+                    tooltip: 'QR',
+                    onPressed: () => _showPairingQr(context, model.serverId.text),
                   )
                 ],
               ),
